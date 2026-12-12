@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register Jatha Sewadars</title>
+<style>
+  :root{
+    --nav-link:#1f4e8c;
+    --page-bg:#eaf2fb;
+    --panel-bg:#edf3fb;
+    --panel-border:#d3dde9;
+    --card:#ffffff;
+    --input-bg:#e9ecef;
+    --input-border:#9aa5b1;
+    --text:#212529;
+    --muted:#6c757d;
+    --btn:#5bbde8;
+    --btn-hover:#45aedd;
+    --btn-grey:#6f7f8f;
+    --req:#4a90e2;
+    --error:#d9534f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text);background:var(--page-bg);font-size:16px}
+
+  /* ---------- Top nav (matches existing app) ---------- */
+  .topnav{background:#fff;border-bottom:1px solid #dfe5ec;display:flex;align-items:center;padding:10px 20px;gap:20px}
+  .brand{display:flex;align-items:center;gap:6px;font-size:22px;font-weight:600;color:#4a5560}
+  .brand .ring{width:18px;height:18px;border:2px solid var(--btn);border-radius:50%}
+  .hello{color:#4a5560;font-size:16px}
+  .hello em{font-size:14px;color:var(--muted)}
+  .hello a{font-style:italic;font-size:14px;color:#4a5560;margin-left:8px;text-decoration:none}
+  .menu{margin-left:auto;display:flex;gap:20px;align-items:center}
+  .menu a{color:var(--nav-link);text-decoration:none;font-size:16px;font-weight:500}
+  .menu a.dd::after{content:" \25BE";font-size:12px}
+  .newtab{background:var(--btn-grey);color:#fff;border:none;border-radius:8px;padding:8px 18px;font-weight:600;font-size:15px}
+
+  /* ---------- Page header ---------- */
+  .page-head{display:flex;align-items:center;justify-content:space-between;padding:24px 52px 18px}
+  .title{display:flex;align-items:center;gap:22px;font-size:19px;font-weight:600}
+  .avatar{width:44px;height:44px;border-radius:50%;background:#6c7784;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+  .avatar::before{content:"";width:16px;height:16px;border-radius:50%;background:#fff;position:relative;top:-14px}
+  .btn{background:var(--btn);color:#fff;border:none;border-radius:12px;padding:11px 38px;font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.08)}
+  .btn:hover{background:var(--btn-hover)}
+  .btn.sm{padding:8px 22px;font-size:15px;border-radius:10px}
+  .btn.outline{background:#fff;color:#2e8fc0;border:1.5px solid var(--btn);box-shadow:none}
+  .btn.outline:hover{background:#f0f9fe}
+
+  /* ---------- Main card ---------- */
+  .card{background:var(--card);margin:0 22px 30px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.06);padding:26px 30px 32px}
+  .section{background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:12px;padding:22px 30px 8px;margin-bottom:22px}
+  .section h3{margin:0 0 18px;font-size:18px;font-weight:600;display:flex;align-items:center;gap:10px}
+  .section h3 .step{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--btn);color:#fff;font-size:14px}
+  .section h4.sep{border-top:1px solid var(--panel-border);padding-top:20px;margin-top:8px}
+  .name-cell{position:relative}
+  .name-cell input.has-pill{padding-right:84px}
+  .pill{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:#5bbde8;color:#fff;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;letter-spacing:.2px;pointer-events:none;display:none}
+  .pill.show{display:inline-block}
+  .section h4{margin:6px 0 12px;font-size:16px;font-weight:600;color:#3b4652}
+
+  .grid{display:grid;gap:4px 34px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .field{display:flex;flex-direction:column;margin-bottom:16px}
+  .field label{font-size:16px;font-weight:500;margin-bottom:7px}
+  .req{color:var(--req);margin-left:3px}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+  input,select,textarea{font:inherit;font-size:16px;color:var(--text);background:var(--input-bg);border:1px solid var(--input-border);border-radius:6px;padding:11px 14px;height:48px;width:100%}
+  select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23333' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--btn);box-shadow:0 0 0 3px rgba(91,189,232,.25);background-color:#fff}
+  input[readonly]{background-color:#dde2e7;color:#3b4652;cursor:not-allowed}
+  input.invalid{border-color:var(--error);background:#fdf1f1}
+
+  .inline{display:flex;gap:12px;align-items:center}
+  .days{display:inline-flex;align-items:center;justify-content:center;min-width:110px;height:48px;border-radius:6px;background:#dff1fb;border:1px solid #b5ddf2;color:#1e6f98;font-weight:600}
+  .file{display:flex;align-items:center;gap:12px;height:48px}
+  .file .name{font-size:14px;color:var(--muted)}
+
+  /* ---------- Sewadar table ---------- */
+  .table-wrap{overflow-x:auto;border:1px solid var(--panel-border);border-radius:10px;background:#fff;margin-bottom:14px}
+  table{border-collapse:collapse;width:100%;min-width:1150px}
+  thead th{background:#dcebf8;color:#1f3b57;font-size:14px;font-weight:600;text-align:left;padding:11px 8px;border-bottom:1px solid var(--panel-border);white-space:nowrap}
+  tbody td{padding:6px 6px;border-bottom:1px solid #edf1f5;vertical-align:middle}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#f7fbfe}
+  td input,td select,td textarea{height:40px;padding:8px 10px;font-size:14.5px;border-radius:5px}
+  td textarea{resize:vertical;min-height:40px;line-height:1.3}
+  td.sr{text-align:center;font-weight:600;color:#4a5560;width:46px}
+  .del{background:none;border:none;color:#b3bcc6;font-size:20px;cursor:pointer;padding:4px 8px;border-radius:6px}
+  .del:hover{color:var(--error);background:#fdf1f1}
+  .table-actions{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .count{font-size:14px;color:var(--muted)}
+  .count b{color:var(--text)}
+
+  .declare{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:6px 0 4px}
+  .declare input{width:18px;height:18px;margin-top:2px}
+  .actions{display:flex;justify-content:flex-end;gap:16px;margin-top:22px}
+  .toast{position:fixed;bottom:24px;right:24px;background:#1f3b57;color:#fff;padding:12px 18px;border-radius:8px;font-size:14px;opacity:0;transform:translateY(10px);transition:.25s}
+  .toast.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand"><span class="ring"></span>zo3app</div>
+  <div class="hello">Hi, MumSimranL10049 <em>(User)</em><a href="#">Logout</a></div>
+  <div class="menu">
+    <a href="#">Dashboard</a>
+    <a href="#" class="dd">Sewa Samiti</a>
+    <a href="#" class="dd">Entites</a>
+    <a href="#">Query</a>
+    <a href="#" class="dd">Attendence</a>
+    <a href="#" class="dd">Reports</a>
+    <button class="newtab">New Tab</button>
+  </div>
+</nav>
+
+<div class="page-head">
+  <div class="title"><span class="avatar"></span>Register Jatha Sewadars</div>
+  <button class="btn">Back to menu</button>
+</div>
+
+<form class="card" id="jathaForm" novalidate>
+
+  <!-- ===== Level 1 : Satsang centre ===== -->
+  <div class="section">
+    <h3><span class="step">1</span>Satsang Centre</h3>
+    <div class="grid g3">
+      <div class="field">
+        <label for="centre">From Satsang Place<span class="req">*</span></label>
+        <select id="centre" required>
+          <option value="">Select Satsang Centre</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="area">Area<span class="req">*</span></label>
+        <select id="area" required>
+          <option value="">Select Area</option>
+        </select>
+        <span class="hint">Prefilled from the Satsang centre</span>
+      </div>
+      <div class="field">
+        <label for="zone">Zone</label>
+        <input id="zone" readonly placeholder="Auto-populated">
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Level 2 : Approval letter ===== -->
+  <div class="section">
+    <h3><span class="step">2</span>Approval Letter</h3>
+    <div class="grid g3">
+      <div class="field">
+        <label for="letterNo">Approval Letter No.<span class="req">*</span></label>
+        <input id="letterNo" placeholder="e.g. SS/MS/9/7" required>
+      </div>
+      <div class="field">
+        <label for="letterDate">Letter Dated<span class="req">*</span></label>
+        <input id="letterDate" type="date" required>
+      </div>
+      <div class="field">
+        <label>Attach Letter</label>
+        <div class="file">
+          <button type="button" class="btn sm" onclick="document.getElementById('letterFile').click()">Attach File</button>
+          <span class="name" id="letterFileName">No file chosen</span>
+          <input type="file" id="letterFile" accept=".pdf,image/*" hidden>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Level 3 : Jatha details ===== -->
+  <div class="section">
+    <h3><span class="step">3</span>Jatha Details</h3>
+
+    <h4>Name of Jathedars</h4>
+    <div class="grid g3">
+      <div class="field"><label for="j1">Jathedar 1<span class="req">*</span></label><input id="j1" placeholder="Full name" required></div>
+      <div class="field"><label for="j2">Jathedar 2</label><input id="j2" placeholder="Full name"></div>
+      <div class="field"><label for="j3">Jathedar 3</label><input id="j3" placeholder="Full name"></div>
+    </div>
+
+    <h4 class="sep">Vehicle</h4>
+    <div class="grid g3">
+      <div class="field">
+        <label for="vType">Type of Vehicle</label>
+        <select id="vType">
+          <option value="">Select</option>
+          <option>Bus</option><option>Mini Bus</option><option>Tempo Traveller</option>
+          <option>Car</option><option>Train</option><option>Other</option>
+        </select>
+      </div>
+      <div class="field"><label for="vNo">Vehicle No.</label><input id="vNo" placeholder="e.g. MH 05 AB 1234" style="text-transform:uppercase"></div>
+      <div class="field"><label for="driver">Name of Driver</label><input id="driver" placeholder="Full name"></div>
+    </div>
+
+    <h4 class="sep">Sewa</h4>
+    <div class="grid g4">
+      <div class="field">
+        <label for="place">Place of Sewa<span class="req">*</span></label>
+        <select id="place" required>
+          <option value="">Select</option>
+          <option>Bhayander</option>
+          <option>Mumbai</option>
+        </select>
+      </div>
+      <div class="field"><label for="from">Duration From<span class="req">*</span></label><input id="from" type="date" required></div>
+      <div class="field"><label for="to">To<span class="req">*</span></label><input id="to" type="date" required></div>
+      <div class="field">
+        <label>No. of Days</label>
+        <span class="days" id="days">–</span>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="field">
+        <label for="dept">Department <span style="color:var(--muted);font-weight:400">(if applicable)</span></label>
+        <input id="dept" placeholder="Beas department or centre, if applicable">
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Sewadar table ===== -->
+  <div class="section">
+    <h3><span class="step">4</span>List of Sewadars</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="text-align:center">SR</th>
+            <th>Full Name<span class="req">*</span></th>
+            <th>Middle Name</th>
+            <th style="width:120px">Gender<span class="req">*</span></th>
+            <th style="width:80px">Age<span class="req">*</span></th>
+            <th style="width:150px">Mobile No.<span class="req">*</span></th>
+            <th style="width:175px">Aadhar Card No.</th>
+            <th>Address</th>
+            <th style="width:44px"></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="table-actions">
+      <button type="button" class="btn sm outline" id="addRow">+ Add Row</button>
+      <span class="count" id="count"></span>
+    </div>
+
+    <label class="declare">
+      <input type="checkbox" id="declare">
+      <span>The identity, age and physical fitness of each Sewadar is hereby confirmed.</span>
+    </label>
+    <div style="height:14px"></div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn outline" id="saveDraft">Save Draft</button>
+    <button type="submit" class="btn">Submit</button>
+  </div>
+</form>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // Sample master data — replace with the app's Satsang centre master.
+  const CENTRES = [
+    {name:"Ulhasnagar-I (Varap) C", area:"Mumbai",         zone:"III"},
+    {name:"Sambhaji Nagar",         area:"Sambhaji Nagar", zone:"III"},
+    {name:"Pimpri",                 area:"Pune",           zone:"III"},
+    {name:"Chinchwad",              area:"Pune",           zone:"III"},
+    {name:"Nagpur",                 area:"Nagpur",         zone:"III"},
+    {name:"Nashik",                 area:"Nashik",         zone:"III"},
+    {name:"Kolhapur",               area:"Kolhapur",       zone:"III"},
+  ];
+  const AREAS = [...new Set(CENTRES.map(c=>c.area))];
+  const AREA_ZONE = Object.fromEntries(CENTRES.map(c=>[c.area,c.zone]));
+
+  const $ = id => document.getElementById(id);
+  CENTRES.forEach(c=>$('centre').add(new Option(c.name,c.name)));
+  AREAS.forEach(a=>$('area').add(new Option(a,a)));
+
+  $('centre').addEventListener('change', e=>{
+    const c = CENTRES.find(x=>x.name===e.target.value);
+    $('area').value = c ? c.area : '';
+    $('zone').value = c ? c.zone : '';
+  });
+  $('area').addEventListener('change', e=>{ $('zone').value = AREA_ZONE[e.target.value] || ''; });
+
+  $('letterFile').addEventListener('change', e=>{
+    $('letterFileName').textContent = e.target.files[0]?.name || 'No file chosen';
+  });
+
+  // Duration -> number of days (inclusive)
+  function updateDays(){
+    const f=$('from').value, t=$('to').value, d=$('days');
+    $('to').min = f || '';
+    if(!f||!t){ d.textContent='–'; $('to').classList.remove('invalid'); return; }
+    const n = Math.round((new Date(t)-new Date(f))/86400000)+1;
+    $('to').classList.toggle('invalid', n<1);
+    d.textContent = n<1 ? 'Invalid' : n + (n===1?' day':' days');
+  }
+  $('from').addEventListener('change',updateDays);
+  $('to').addEventListener('change',updateDays);
+
+  // ---------- Sewadar rows ----------
+  const tbody = $('rows');
+  function rowHTML(){
+    return `
+      <td class="sr"></td>
+      <td class="name-cell"><input name="fullName" placeholder="Full name"><span class="pill">Jathedar</span></td>
+      <td><input name="middleName" placeholder="Middle name"></td>
+      <td><select name="gender"><option value="">Select</option><option>Male</option><option>Female</option></select></td>
+      <td><input name="age" type="number" min="1" max="99" placeholder="Age"></td>
+      <td><input name="mobile" inputmode="numeric" maxlength="10" placeholder="10 digits"></td>
+      <td><input name="aadhar" inputmode="numeric" maxlength="14" placeholder="XXXX XXXX XXXX"></td>
+      <td><textarea name="address" rows="1" placeholder="Address"></textarea></td>
+      <td><button type="button" class="del" title="Remove row">&times;</button></td>`;
+  }
+  function addRow(){
+    const tr=document.createElement('tr'); tr.innerHTML=rowHTML(); tbody.appendChild(tr); renumber();
+    return tr;
+  }
+  // Show a "Jathedar" pill when a sewadar's name matches one of the Jathedar names
+  // (case/spacing ignored; a middle name in the Jathedar box is also tolerated).
+  const norm = v => v.toUpperCase().replace(/[^A-Z ]/g,' ').split(/\s+/).filter(Boolean);
+  function markJathedars(){
+    const jathedars = ['j1','j2','j3'].map(id=>norm($(id).value)).filter(w=>w.length);
+    [...tbody.rows].forEach(r=>{
+      const full = norm(r.querySelector('[name=fullName]').value);
+      const mid  = norm(r.querySelector('[name=middleName]').value);
+      const key  = full.join(' ');
+      const hit  = !!key && jathedars.some(j=>
+        j.join(' ')===key || j.filter(w=>full.includes(w) || !mid.includes(w)).join(' ')===key);
+      r.querySelector('.pill').classList.toggle('show',hit);
+      r.querySelector('[name=fullName]').classList.toggle('has-pill',hit);
+    });
+  }
+  ['j1','j2','j3'].forEach(id=>$(id).addEventListener('input',markJathedars));
+
+  function renumber(){
+    markJathedars();
+    [...tbody.rows].forEach((r,i)=>r.cells[0].textContent=i+1);
+    const filled=[...tbody.rows].filter(r=>r.querySelector('[name=fullName]').value.trim()).length;
+    $('count').innerHTML=`<b>${filled}</b> sewadar${filled===1?'':'s'} entered · ${tbody.rows.length} rows`;
+  }
+  for(let i=0;i<5;i++) addRow();
+
+  $('addRow').addEventListener('click',()=>addRow().querySelector('input').focus());
+  tbody.addEventListener('click',e=>{
+    if(!e.target.classList.contains('del')) return;
+    if(tbody.rows.length<=1){ toast('At least one row is required'); return; }
+    e.target.closest('tr').remove(); renumber();
+  });
+  tbody.addEventListener('input',e=>{
+    const el=e.target;
+    if(el.name==='mobile'){ el.value=el.value.replace(/\D/g,'').slice(0,10); }
+    if(el.name==='aadhar'){ const d=el.value.replace(/\D/g,'').slice(0,12); el.value=d.replace(/(\d{4})(?=\d)/g,'$1 '); }
+    el.classList.remove('invalid');
+    renumber();
+  });
+
+  // ---------- Validation ----------
+  function validate(){
+    let ok=true;
+    document.querySelectorAll('.section [required]').forEach(el=>{
+      const bad=!el.value.trim(); el.classList.toggle('invalid',bad); if(bad) ok=false;
+    });
+    let any=false;
+    [...tbody.rows].forEach(r=>{
+      const g=n=>r.querySelector(`[name=${n}]`);
+      const used=[...r.querySelectorAll('input,select,textarea')].some(x=>x.value.trim());
+      if(!used) return; any=true;
+      const checks={
+        fullName:!!g('fullName').value.trim(),
+        gender:!!g('gender').value,
+        age:+g('age').value>0,
+        mobile:/^\d{10}$/.test(g('mobile').value),
+        aadhar:!g('aadhar').value || /^\d{12}$/.test(g('aadhar').value.replace(/\s/g,'')),
+      };
+      for(const[k,v] of Object.entries(checks)){ g(k).classList.toggle('invalid',!v); if(!v) ok=false; }
+    });
+    if(!any){ toast('Enter at least one sewadar'); return false; }
+    if(!$('declare').checked){ toast('Please confirm the declaration'); return false; }
+    if(!ok) toast('Please fix the highlighted fields');
+    return ok;
+  }
+  document.querySelectorAll('.section [required]').forEach(el=>el.addEventListener('input',()=>el.classList.remove('invalid')));
+  document.querySelectorAll('.section [required]').forEach(el=>el.addEventListener('change',()=>el.classList.remove('invalid')));
+
+  $('jathaForm').addEventListener('submit',e=>{ e.preventDefault(); if(validate()) toast('Jatha registered successfully'); });
+  $('saveDraft').addEventListener('click',()=>toast('Draft saved'));
+
+  function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2400); }
+</script>
+</body>
+</html>
